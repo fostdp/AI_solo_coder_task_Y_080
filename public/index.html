@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>牙齿咬合应力与磨损模拟系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>🦷 牙齿咬合应力与磨损模拟系统</h1>
+      <p>Dental Occlusion Stress & Wear Simulator</p>
+    </header>
+
+    <div class="main-content">
+      <aside class="control-panel">
+        <div class="panel-section">
+          <h3>咬合参数</h3>
+          <div class="control-group">
+            <label>咬合力 (N): <span id="forceValue">500</span></label>
+            <input type="range" id="biteForce" min="100" max="1500" value="500" step="50">
+          </div>
+          <div class="control-group">
+            <label>侧方运动 (mm): <span id="lateralValue">0</span></label>
+            <input type="range" id="lateralMovement" min="-10" max="10" value="0" step="0.5">
+          </div>
+          <div class="control-group">
+            <label>食物硬度: <span id="hardnessValue">1.0</span></label>
+            <input type="range" id="foodHardness" min="0.5" max="5" value="1" step="0.1">
+          </div>
+          <div class="control-group">
+            <label>模拟速度: <span id="speedValue">1.0</span>x</label>
+            <input type="range" id="simSpeed" min="0.1" max="3" value="1" step="0.1">
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>显示选项</h3>
+          <div class="control-group checkbox-group">
+            <label><input type="checkbox" id="showStress" checked> 显示应力分布</label>
+          </div>
+          <div class="control-group checkbox-group">
+            <label><input type="checkbox" id="showWear" checked> 显示磨损深度</label>
+          </div>
+          <div class="control-group checkbox-group">
+            <label><input type="checkbox" id="showFood" checked> 显示食物团块</label>
+          </div>
+          <div class="control-group checkbox-group">
+            <label><input type="checkbox" id="animateBite" checked> 自动咬合动画</label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>操作控制</h3>
+          <div class="button-group">
+            <button id="startBtn" class="btn btn-primary">开始模拟</button>
+            <button id="pauseBtn" class="btn btn-secondary">暂停</button>
+            <button id="resetBtn" class="btn btn-warning">重置磨损</button>
+          </div>
+          <div class="button-group">
+            <button id="saveBtn" class="btn btn-success">保存快照</button>
+            <button id="loadBtn" class="btn btn-info">加载快照</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>实时数据</h3>
+          <div class="data-display">
+            <div class="data-row">
+              <span>最大应力:</span>
+              <span id="maxStress" class="data-value stress-high">0 MPa</span>
+            </div>
+            <div class="data-row">
+              <span>平均应力:</span>
+              <span id="avgStress" class="data-value">0 MPa</span>
+            </div>
+            <div class="data-row">
+              <span>总磨损量:</span>
+              <span id="totalWear" class="data-value wear-high">0 μm</span>
+            </div>
+            <div class="data-row">
+              <span>接触点数:</span>
+              <span id="contactPoints" class="data-value">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section" id="snapshotListSection" style="display: none;">
+          <h3>快照列表</h3>
+          <div id="snapshotList" class="snapshot-list"></div>
+        </div>
+      </aside>
+
+      <main class="canvas-area">
+        <canvas id="mainCanvas" width="900" height="600"></canvas>
+        <div class="canvas-footer">
+          <div class="legend">
+            <span class="legend-title">应力图例 (MPa):</span>
+            <div class="legend-bar">
+              <span class="legend-label">0</span>
+              <div class="gradient-bar stress-gradient"></div>
+              <span class="legend-label">100+</span>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="legend-title">磨损图例 (μm):</span>
+            <div class="legend-bar">
+              <span class="legend-label">0</span>
+              <div class="gradient-bar wear-gradient"></div>
+              <span class="legend-label">50+</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="snapshotModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <h3>保存快照</h3>
+      <input type="text" id="snapshotName" placeholder="输入快照名称..." class="modal-input">
+      <div class="modal-buttons">
+        <button id="confirmSaveBtn" class="btn btn-primary">确认保存</button>
+        <button id="cancelSaveBtn" class="btn btn-secondary">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <h3>加载快照</h3>
+      <div id="loadSnapshotList" class="snapshot-list"></div>
+      <div class="modal-buttons">
+        <button id="closeLoadBtn" class="btn btn-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

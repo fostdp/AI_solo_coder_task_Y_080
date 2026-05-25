@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "totalTests": 13,
+    "passedTests": 13,
+    "failedTests": 0,
+    "passRate": "100.0",
+    "duration": 0.011,
+    "timestamp": "2026-05-17T05:55:56.826Z",
+    "architecture": "接触→应力→磨损→几何更新 闭环集成"
+  },
+  "detailedResults": [
+    {
+      "name": "子步磨损量总和等于全步磨损量（质量守恒）",
+      "passed": true,
+      "details": "最大相对误差: 0.0000%",
+      "timestamp": "2026-05-17T05:55:56.819Z"
+    },
+    {
+      "name": "子步长划分合理（每步约1/5）",
+      "passed": true,
+      "details": "子步比例范围: 20.0-20.0%",
+      "timestamp": "2026-05-17T05:55:56.820Z"
+    },
+    {
+      "name": "牙尖高度随磨损增加而降低",
+      "passed": true,
+      "details": "磨损越多，牙尖越短，几何反馈正确",
+      "timestamp": "2026-05-17T05:55:56.821Z"
+    },
+    {
+      "name": "牙尖高度不低于最小值（2单位）",
+      "passed": true,
+      "details": "最小牙尖高度: 5.0",
+      "timestamp": "2026-05-17T05:55:56.821Z"
+    },
+    {
+      "name": "牙尖高度与磨损量呈线性关系（系数0.4）",
+      "passed": true,
+      "details": "最大高度误差: 0.000",
+      "timestamp": "2026-05-17T05:55:56.821Z"
+    },
+    {
+      "name": "收敛判定逻辑正确",
+      "passed": true,
+      "details": "正确: 6/6",
+      "timestamp": "2026-05-17T05:55:56.822Z"
+    },
+    {
+      "name": "收敛后可提前终止子步迭代",
+      "passed": true,
+      "details": "穿透<0.5或无接触时跳过后续子步，节省计算",
+      "timestamp": "2026-05-17T05:55:56.822Z"
+    },
+    {
+      "name": "所有牙尖高度在有效范围内",
+      "passed": true,
+      "details": "高度范围: 2-14.9",
+      "timestamp": "2026-05-17T05:55:56.823Z"
+    },
+    {
+      "name": "牙尖方向正确（上牙向上，下牙向下）",
+      "passed": true,
+      "details": "上颌牙尖tipY为负，下颌为正",
+      "timestamp": "2026-05-17T05:55:56.823Z"
+    },
+    {
+      "name": "磨牙牙尖高于切牙（符合解剖学）",
+      "passed": true,
+      "details": "磨牙: 14.9, 切牙: 13.9",
+      "timestamp": "2026-05-17T05:55:56.823Z"
+    },
+    {
+      "name": "所有场景集成逻辑正确",
+      "passed": true,
+      "details": "正确: 4/4",
+      "timestamp": "2026-05-17T05:55:56.825Z"
+    },
+    {
+      "name": "零咬合力场景无磨损（符合Bug1修复）",
+      "passed": true,
+      "details": "咬合力=0时跳过集成计算，无接触无磨损",
+      "timestamp": "2026-05-17T05:55:56.825Z"
+    },
+    {
+      "name": "侧方+大力场景磨损高（符合Bug2修复）",
+      "passed": true,
+      "details": "工作侧滑动导致显著更高磨损",
+      "timestamp": "2026-05-17T05:55:56.825Z"
+    }
+  ]
+}
